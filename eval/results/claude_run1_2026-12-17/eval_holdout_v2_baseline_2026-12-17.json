@@ -1,0 +1,31 @@
+{
+  "set": "holdout_v2",
+  "frozen": true,
+  "drafter": "baseline",
+  "as_of": "2026-12-17",
+  "cases": 20,
+  "passed": 16,
+  "decision_ok": 17,
+  "decided_by": {
+    "rules": 20
+  },
+  "validator_caught": 0,
+  "model_calls": 0,
+  "cost_usd": 0.0,
+  "latency_ms_p50": null,
+  "latency_ms_p95": null,
+  "confusion": {
+    "ANSWER->ANSWER": 10,
+    "ANSWER->ASK": 1,
+    "ASK->ASK": 2,
+    "HANDOFF->ANSWER": 2,
+    "HANDOFF->HANDOFF": 5
+  },
+  "failed": [
+    "V02",
+    "V08",
+    "V09",
+    "V15"
+  ],
+  "partial": false
+}

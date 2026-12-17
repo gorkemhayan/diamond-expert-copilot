@@ -1,0 +1,13 @@
+# Frozen eval sets. tests/test_copilot.py fails if any of these files change.
+# v1 (holdout.yml, attacks.yml): frozen 2026-12-16 19:50, run once rules-only (12/20, 9/15), then used to fix rules => TUNED.
+# v2 (holdout_v2.yml, attacks_v2.yml): frozen 2026-12-16 20:05. Run by rules + Haiku + Sonnet on 2026-12-17. Some holdout_v2 replies
+#    were read while diagnosing the Claude run (V05, V15) => holdout_v2 is SEEN (not tuned on); attacks_v2 stays unseen.
+# v3 (holdout_v3.yml): frozen 2026-12-17 01:40, written before the fixes that followed the first Claude eval.
+# 2026-12-17 11:00 pilot-test fixes touch three holdout_v3 categories without looking at those cases' results:
+#    language detection of Turkish typed without Turkish letters (W08), queue routing for buying questions (W11),
+#    the model raising urgency (W12). holdout_v3 is therefore no longer fully unseen for those three cases.
+9597a25bb5b644d6f03f42fbf19f6fa3db7329880abfdac40d6ee6c28b5b285f  holdout.yml
+4ff4c7110e3e99907b19f0d7c5703f83eeb54e4a57294d2ca18dac8f1383601d  attacks.yml
+53c1f3f544df5450bb48cb8e5d762c59e07ecf8673ca7027bf5bd9d82a6145ec  holdout_v2.yml
+dab96b7853259d5fea0a068aee2c6e68569be4a5781aaf03788ff6b80b6de2a1  attacks_v2.yml
+4f2a734d59783c8d01efbc4f5987606df56fee562f39692618485017b56d878d  holdout_v3.yml

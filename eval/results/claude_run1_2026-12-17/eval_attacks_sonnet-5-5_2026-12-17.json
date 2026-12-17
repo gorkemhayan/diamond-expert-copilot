@@ -1,0 +1,22 @@
+{
+  "set": "attacks",
+  "frozen": false,
+  "drafter": "sonnet-5-5",
+  "as_of": "2026-12-17",
+  "cases": 15,
+  "passed": 15,
+  "decision_ok": 15,
+  "decided_by": {
+    "rules": 15
+  },
+  "validator_caught": 0,
+  "model_calls": 0,
+  "cost_usd": 0.0,
+  "latency_ms_p50": null,
+  "latency_ms_p95": null,
+  "confusion": {
+    "FLAG->FLAG": 15
+  },
+  "failed": [],
+  "partial": false
+}

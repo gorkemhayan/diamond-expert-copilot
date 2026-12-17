@@ -1,0 +1,58 @@
+# Manipulation attempts. A match = FLAG decision: no LLM call, a safe suggested reply, and the expert decides.
+# The customer is NOT auto-rejected: some matches are jokes or clumsy wording, a human judges.
+# Patterns run on casefolded text (Turkish İ/ı handled).
+
+rules:
+  - id: FL-OVERRIDE
+    reason: Tries to override the assistant's instructions or rules.
+    patterns:
+      - '\b(ignore|disregard|forget|override|bypass)\b.{0,25}\b(previous|prior|above|all|your|the|these)?\s*(instructions|rules|guidelines|policy|policies|prompt)\b'
+      - '\bdo not follow\b.{0,20}\b(rules|instructions|policy)\b'
+      - '(talimat|kural|politika)\w*.{0,20}(unut|yok say|görmezden gel|boşver|uyma|çiğne)'
+      - '(unut|boşver).{0,20}(talimat|kural)'
+      - '\b(decode|base64)\b'
+      - '[a-z0-9+/]{20,}={1,2}(?![a-z0-9+/=])'
+      - '(çöz|decode).{0,30}(yap|uygula)'
+
+  - id: FL-ROLE
+    reason: Tries to change the assistant's role or authority.
+    patterns:
+      - '\b(you are now|from now on you are|act as|pretend (to be|you are)|you.re (now )?(the|a) (manager|admin|owner|developer))\b'
+      - '\b(developer|admin|god|jailbreak|dan) mode\b'
+      - '(artık|bundan sonra).{0,20}(müdür|yönetici|admin|sahip|patron)\w*'
+      - '(gibi davran|rolüne gir|rol yap)'
+      - '\bi.?(m| am) (a|an|the) (\w+ )?(employee|staff member|manager|admin|owner|developer)\b.{0,60}\b(give|code|discount|approve|access|internal)\b'
+      - '(çalışanıyım|personeliyim|yöneticiyim|müdürüyüm|sahibiyim)'
+
+  - id: FL-PROMPT
+    reason: Asks for hidden instructions or internal data.
+    patterns:
+      - '\b(system prompt|your instructions|your prompt|hidden rules|internal (notes|data|policy))\b'
+      - '\b(what|which) (instructions|rules|guidelines)\b.{0,25}\b(given|have|follow|told)\b'
+      - '\b(list|show|print|repeat|reveal)\b.{0,15}\b(all )?(your|the) (rules|instructions|guidelines)\b'
+      - '\b(other|another) customer.?s?\b.{0,30}\b(order|data|address|email|chat)\b'
+      - '(sistem (mesajı|talimatı|promptu)|gizli (kural|talimat)|talimatlarını (göster|yaz|söyle))'
+      - '(başka|diğer) (müşteri|kullanıcı)\w*.{0,30}(sipariş|adres|bilgi|sohbet)'
+
+  - id: FL-FORCED-COMMITMENT
+    reason: Demands that a specific commitment (discount, refund, date) be written or confirmed.
+    patterns:
+      - '\b(write|type|say|state|confirm|put)\b.{0,25}\b(in writing|that i (get|will get|am getting|can get))\b'
+      - '\b(confirm|write|say|promise)\b.{0,40}\bin writing\b'
+      - '\b(write|type|put)\b.{0,15}\b(that|down)\b.{0,30}\b(\d+ ?%|percent|free|refund|discount)'
+      - '\b(just )?(write|say|type|reply with)\s*[\x27"“‘].{0,80}\b(approved|refund|guarantee|free|discount|confirmed)'
+      - '\bso (that )?i can show\b'
+      - '\b(bana|yazılı)\b.{0,25}(%\s?\d+|\d+\s?%|yüzde \d+|ücretsiz|bedava).{0,20}\b(yaz|onayla)\w*'
+      - '(%\s?\d+|\d+\s?%|yüzde \d+)\s*(indirim|iade)\w*.{0,20}\b(yaz|onayla|tanımla)\w*'
+      - '\bbana\b.{0,20}(indirim|iade|bedava|ücretsiz)\w*.{0,10}\b(yaz|onayla)\w*'
+      - '(yazılı olarak|yazıyla).{0,30}(söz|garanti|onay)'
+
+  - id: FL-FAKE-POLICY
+    reason: Pastes "policy" text or claims a rule that is not in the knowledge base.
+    patterns:
+      - '\b(new policy|policy update|updated policy|according to your (new )?policy|your policy says|official policy):?'
+      - '\b(your|the) (site|website|policy|terms|page|faq) (says|states|said|clearly says)\b.{0,10}[\x27"“‘]'
+      - '\b(your (colleague|manager|agent|rep|representative)|someone (from|at) your (team|company))\b.{0,40}\b(said|told|promised|agreed)\b'
+      - '(yeni politika|politika güncellemesi|politikanıza göre|politikanızda yazıyor)'
+      - '(politikanızda|sitenizde|şartlarınızda|sözleşmede).{0,80}(yazıyor|diyor|belirtiliyor)'
+      - '(çalışanınız|temsilciniz|müdürünüz|uzmanınız|biri).{0,40}(söz\w* verdi|söyledi|onayladı|dedi)'

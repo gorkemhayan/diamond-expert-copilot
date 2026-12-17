@@ -1,0 +1,80 @@
+{
+  "name": "Diamond Expert Copilot - new questions to Telegram",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "copilot-events",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "6f1d1e2a-1111-4a11-8a11-000000000001",
+      "name": "Copilot event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "copilot-events"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Copilot events -> Telegram alert for the expert.\n// 1) Drop events already handled: the app retries when n8n is slow, so the same event_id can arrive twice.\n//    (Workflow static data is kept only for the ACTIVE workflow, not for manual test runs.)\n// 2) Alert only on new questions; decisions stay in n8n's execution list as the log.\nconst store = $getWorkflowStaticData('global');\nstore.ids = store.ids || {};\nconst now = Date.now();\nfor (const k of Object.keys(store.ids)) if (now - store.ids[k] > 7 * 24 * 3600 * 1000) delete store.ids[k];\n\nconst out = [];\nfor (const item of $input.all()) {\n  const e = item.json.body || item.json;\n  if (!e.event_id) continue;\n  if (store.ids[e.event_id]) continue;          // duplicate delivery: already alerted\n  store.ids[e.event_id] = now;\n  if (e.event !== 'question.created') continue;\n  const urgent = e.priority === 'urgent', flagged = e.decision === 'FLAG';\n  const head = urgent ? '\\u{1F536} URGENT question' : flagged ? '\\u26A0\\uFE0F Possible manipulation' : '\\u{1F48E} New question';\n  const queue = e.queue === 'care' ? 'Care (existing order)' : 'Expert (before purchase)';\n  const q = String(e.question_en || e.question || '').slice(0, 300);\n  out.push({ json: {\n    text: `${head}\\n${queue} \\u00B7 copilot: ${e.decision} \\u00B7 ${String(e.language || '').toUpperCase()}\\n\\n\\u201C${q}\\u201D\\n\\nWaiting now: ${e.pending ?? '?'}`,\n    event_id: e.event_id,\n  } });\n}\nreturn out;"
+      },
+      "id": "6f1d1e2a-1111-4a11-8a11-000000000002",
+      "name": "Dedupe + alert text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "PUT_YOUR_CHAT_ID_HERE",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "6f1d1e2a-1111-4a11-8a11-000000000003",
+      "name": "Telegram alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Copilot event": {
+      "main": [
+        [
+          {
+            "node": "Dedupe + alert text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dedupe + alert text": {
+      "main": [
+        [
+          {
+            "node": "Telegram alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

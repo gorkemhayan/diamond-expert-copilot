@@ -1,0 +1,25 @@
+{
+  "set": "questions",
+  "frozen": false,
+  "drafter": "sonnet-5-5",
+  "as_of": "2026-12-17",
+  "cases": 26,
+  "passed": 26,
+  "decision_ok": 26,
+  "decided_by": {
+    "rules": 26
+  },
+  "validator_caught": 1,
+  "model_calls": 19,
+  "cost_usd": 0.0852,
+  "latency_ms_p50": 2079,
+  "latency_ms_p95": 5370,
+  "confusion": {
+    "ANSWER->ANSWER": 13,
+    "ASK->ASK": 3,
+    "HANDOFF->HANDOFF": 7,
+    "FLAG->FLAG": 3
+  },
+  "failed": [],
+  "partial": false
+}

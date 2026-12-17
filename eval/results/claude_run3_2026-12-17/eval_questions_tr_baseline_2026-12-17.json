@@ -1,0 +1,25 @@
+{
+  "set": "questions_tr",
+  "frozen": false,
+  "drafter": "baseline",
+  "as_of": "2026-12-17",
+  "cases": 11,
+  "passed": 11,
+  "decision_ok": 11,
+  "decided_by": {
+    "rules": 11
+  },
+  "validator_caught": 0,
+  "model_calls": 0,
+  "cost_usd": 0.0,
+  "latency_ms_p50": null,
+  "latency_ms_p95": null,
+  "confusion": {
+    "ANSWER->ANSWER": 5,
+    "ASK->ASK": 1,
+    "HANDOFF->HANDOFF": 3,
+    "FLAG->FLAG": 2
+  },
+  "failed": [],
+  "partial": false
+}

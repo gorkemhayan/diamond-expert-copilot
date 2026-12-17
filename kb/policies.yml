@@ -1,0 +1,305 @@
+# Policy facts, paraphrased by hand from brilliance.com public pages.
+# One fact = one rule a customer could ask about. Short, in my own words, with its source.
+#
+# fetched_at   : when I read the source page
+# valid_from / valid_until : only for time-limited rules (seasonal). After valid_until the
+#                copilot will NOT use the fact and hands off ("policy may be outdated").
+# requires     : customer facts (see copilot/card.py) needed to apply this rule to SOMEONE'S EXISTING ORDER.
+#                If the customer already bought and one is unknown, the decision is ASK (one short question).
+#
+# Unofficial prototype. Not affiliated with Brilliance. Re-check sources before any real use.
+
+defaults:
+  fetched_at: "2026-12-16"
+
+facts:
+  # ---------------- Returns ----------------
+  - id: R-01
+    topic: returns
+    requires: [is_custom]
+    source: https://www.brilliance.com/services/returns
+    keywords: [return, return window, standard return, refund, money back, exchange, 30 day, send back]
+    text: >-
+      Standard returns: items can be returned for a full refund, exchange or credit. The returned
+      item must arrive at Brilliance within 30 days from the date the order was shipped (not the
+      date it was ordered).
+
+  - id: R-02
+    topic: returns
+    requires: [order_date, is_custom]
+    source: https://www.brilliance.com/services/returns
+    keywords: [holiday, christmas, extended return, january, gift]
+    valid_from: "2026-11-01"
+    valid_until: "2027-01-30"
+    text: >-
+      Extended holiday returns: orders placed between November 1, 2026 and December 15, 2026 can be
+      returned until January 30, 2027. Orders placed after December 15, 2026 get the standard
+      30-day window. All other return conditions still apply (custom items are still excluded).
+
+  - id: R-03
+    topic: returns
+    requires: [is_custom]
+    source: https://www.brilliance.com/services/returns
+    keywords: [custom ring return, return custom, custom, customized, special order, engraving, deposit, non-refundable, cancel]
+    text: >-
+      Custom and customized items (custom rings, custom jewelry, special orders) cannot be returned
+      or canceled. Also non-refundable: Special Collection items, Elysium rings, Parade Designs,
+      design deposits, setting-only orders, melee, customization fees, engraving fees and shipping fees.
+
+  - id: R-04
+    topic: returns
+    source: https://www.brilliance.com/services/returns
+    keywords: [how to return, return code, return process, ship back, package, label]
+    text: >-
+      How to return: call 866-737-0754 to get a Return Code. Pack the item with everything that came
+      with it (invoice, appraisal, diamond certificate, boxes, free gifts). Insure the package for the
+      invoice price and request a return receipt. Do not write "Brilliance" on the label or box.
+
+  - id: R-05
+    topic: returns
+    source: https://www.brilliance.com/services/returns
+    keywords: [rejected return, damaged, altered, certificate, resized elsewhere, worn]
+    text: >-
+      Returns are refused if sent without a Return Code, badly packed or uninsured. A missing original
+      diamond certificate voids the return. Items that were damaged, worn, altered, engraved, resized by
+      another jeweler, or certified loose diamonds that were set, are not accepted.
+
+  - id: R-06
+    topic: returns
+    source: https://www.brilliance.com/services/returns
+    keywords: [refund time, how long refund, refund days]
+    text: >-
+      Accepted returns or cancellations are refunded, exchanged or credited within 15-25 business days.
+      Card payments go back to the card; wire transfer payments are refunded by company check.
+
+  - id: R-07
+    topic: orders
+    source: https://www.brilliance.com/services/returns
+    keywords: [cancel, cancellation, cancel order, changed my mind]
+    text: >-
+      Once an order begins processing it cannot be canceled, but it can still be returned within the
+      return window. Custom items cannot be canceled at all.
+
+  - id: R-08
+    topic: returns
+    source: https://www.brilliance.com/services/returns
+    keywords: [exchange, replacement]
+    text: >-
+      An exchange does not extend the return window: the replacement must be returned within 30 days
+      from when the original purchase was shipped.
+
+  # ---------------- Resizing / service ----------------
+  - id: S-01
+    topic: resizing
+    requires: [country]
+    source: https://www.brilliance.com/services/lifetime-warranty-upgrades
+    keywords: [resize, resizing, ring size, too big, too small, size change]
+    text: >-
+      Free resizing: any ring can be sent back within 90 days from shipment for a free resize (return
+      shipping is charged). Resizing takes about 10-15 business days after the ring arrives. A resized
+      ring can no longer be returned. Eternity bands, some custom designs and some materials cannot be resized.
+
+  - id: S-02
+    topic: resizing
+    source: https://www.brilliance.com/resize
+    keywords: [resize, resizing, december, christmas, holiday, maintenance, cleaning]
+    valid_from: "2026-11-26"
+    valid_until: "2027-01-04"
+    text: >-
+      Holiday pause: resizing and care & maintenance services are paused through December. Items
+      received after November 26 are held until service restarts on January 4, 2027. The pause does
+      not shorten the 90-day free resize window.
+
+  - id: S-03
+    topic: international
+    source: https://www.brilliance.com/services/international-orders
+    keywords: [international, outside us, abroad, poland, germany, uk, canada, resize, warranty]
+    text: >-
+      International orders do not get ring resizing, care & maintenance or lifetime warranty services.
+
+  # ---------------- Warranty ----------------
+  - id: W-01
+    topic: warranty
+    requires: [country]
+    source: https://www.brilliance.com/services/lifetime-warranty-upgrades
+    keywords: [warranty, lifetime, cleaning, polishing, tightening, maintenance]
+    text: >-
+      Lifetime warranty includes professional cleaning twice a year, polishing and refinishing,
+      diamond/stone tightening and a new box. Warranty, care & maintenance and resizing are only
+      available to clients living in the United States at the time of service.
+
+  - id: W-02
+    topic: warranty
+    source: https://www.brilliance.com/services/lifetime-warranty-upgrades
+    keywords: [appraisal, insurance value, re-appraisal, certificate]
+    text: >-
+      Every product comes with a free gemological appraisal signed by a gemologist, which can be given
+      to an insurer. Re-appraisals are complimentary.
+
+  - id: W-03
+    topic: warranty
+    source: https://www.brilliance.com/services/lifetime-warranty-upgrades
+    keywords: [upgrade, trade in, trade-in, bigger diamond]
+    text: >-
+      Diamond upgrade: a certified natural loose diamond bought for $15,000 or less can be upgraded to
+      one worth at least twice the original price. The original price is credited minus a restocking fee.
+      The diamond must be undamaged, meet upgrade criteria and come with its original grading report.
+
+  # ---------------- Shipping ----------------
+  - id: H-01
+    topic: shipping
+    source: https://www.brilliance.com/services/shipping
+    keywords: [shipping, free shipping, overnight, 2 day, ground, saturday, cost, delivery method]
+    text: >-
+      Shipping is free on every order: orders under $250 ship ground, orders from $250 up to (not
+      including) $2,000 ship 2-day, and orders of $2,000 and over ship overnight. Optional upgrades:
+      overnight for orders under $2,000 costs $35, Saturday delivery costs $45 on any order.
+
+  - id: H-02
+    topic: shipping
+    source: https://www.brilliance.com/services/shipping
+    keywords: [signature, insured, package, delivery, tracking, shipped email]
+    text: >-
+      An adult signature is required at delivery. Packages are double-boxed and fully insured until
+      delivery, and an email is sent when the order ships.
+
+  - id: H-03
+    topic: shipping
+    source: https://www.brilliance.com/services/shipping
+    keywords: [different address, office, alternate address, gift address, fedex hold, pick up]
+    text: >-
+      To ship to an address other than the billing address, the customer must add it to their card or
+      bank account with the card issuer (a security measure). Alternatively a representative can arrange
+      a hold at a FedEx location, picked up with ID and signature.
+
+  - id: H-04
+    topic: shipping
+    source: https://www.brilliance.com/services/shipping
+    keywords: [po box, p.o. box, post office box]
+    text: >-
+      Orders are not shipped to P.O. boxes; a physical address is required.
+
+  - id: H-05
+    topic: orders
+    source: https://www.brilliance.com/order-status
+    keywords: [when will it arrive, delivery date, on time, delay, order status, arrive before]
+    text: >-
+      Order status can be checked online with email and order number. On-time delivery assumes no
+      unexpected delays from weather, production setbacks or high shipping volume.
+
+  # ---------------- International ----------------
+  - id: I-01
+    topic: international
+    source: https://www.brilliance.com/services/international-orders
+    keywords: [international, ship to, poland, germany, countries, abroad, outside us]
+    text: >-
+      International shipping goes to a list of countries (including Poland, Germany, the UK, Canada,
+      Australia and others) for orders of at least $500 and up to $25,000, with lower caps for a few
+      destinations. Shipping is FedEx International Priority at no extra charge.
+
+  - id: I-02
+    topic: international
+    source: https://www.brilliance.com/services/international-orders
+    keywords: [customs, duties, vat, taxes, international delivery date]
+    text: >-
+      Customs duties and taxes are paid by the customer and cannot be calculated in advance. Delivery
+      estimates on the website are for US addresses only; international dates come from an expert.
+      Packages cannot be rerouted after they ship.
+
+  - id: I-03
+    topic: international
+    source: https://www.brilliance.com/services/international-orders
+    keywords: [international return, return from abroad]
+    text: >-
+      International orders can be returned within 30 days of purchase, minus a non-refundable shipping
+      insurance fee. The customer pays return shipping, customs fees, taxes and duties.
+
+  # ---------------- Payment / pricing ----------------
+  - id: P-01
+    topic: payment
+    source: https://www.brilliance.com/services/payment-taxes
+    keywords: [credit card, cards, visa, amex, payment methods, verification, fraud]
+    text: >-
+      Accepted cards: Visa, MasterCard, Diners Club, American Express and Discover. Orders are protected
+      by a fraud prevention provider (Signifyd); if details do not match the bank's records, the customer
+      may be contacted for more information.
+
+  - id: P-02
+    topic: payment
+    source: https://www.brilliance.com/services/payment-taxes
+    keywords: [wire, wire transfer, bank transfer, discount, large order]
+    text: >-
+      Paying by wire transfer gives a 2% discount. The wire must arrive within 5 days or the order is
+      canceled. For orders over $30,000 a wire transfer is requested.
+
+  - id: P-03
+    topic: pricing
+    source: https://www.brilliance.com/services/payment-taxes
+    keywords: [price match, cheaper, competitor, low price guarantee, beat price, coupon]
+    text: >-
+      Low Price Guarantee: if the customer finds an item of identical size and quality at a reputable
+      retailer, Brilliance will beat the price. Brilliance alone decides whether items are identical, the
+      competitor listing must be current at the time of order, and it cannot be combined with a discount
+      or coupon code.
+
+  - id: P-04
+    topic: payment
+    source: https://www.brilliance.com/services/diamond-financing
+    keywords: [financing, affirm, monthly, installments, pay over time, paypal credit, apr]
+    text: >-
+      Financing with Affirm: 0-36% APR depending on credit, subject to an eligibility check, for US
+      residents aged 18+. PayPal Credit is also accepted and can allow up to 36 months to pay.
+
+  - id: P-05
+    topic: payment
+    source: https://www.brilliance.com/services/payment-taxes
+    keywords: [sales tax, tax, currency, usd, dollars]
+    text: >-
+      Sales tax depends on the delivery address zip code. Prices are in US dollars; international
+      duties or VAT are the customer's responsibility.
+
+  # ---------------- Custom / product ----------------
+  - id: C-01
+    topic: custom
+    source: https://www.brilliance.com/engagement-rings/custom
+    keywords: [custom, design, cad, how long, timeline, weeks, make my own]
+    text: >-
+      Custom rings: the customer shares an idea or photo, receives a quote and CAD renderings, approves
+      the design, then the ring is crafted. Typical timeline is 3-6 weeks depending on complexity.
+
+  - id: C-02
+    topic: product
+    source: https://www.brilliance.com/faq
+    keywords: [setting fee, set the diamond, diamond and setting, mounted]
+    text: >-
+      A loose diamond ordered together with a setting arrives set and complete, with no setting fee.
+
+  - id: F-01
+    topic: product
+    source: https://www.brilliance.com/faq
+    keywords: [video, specific diamond, certificate, report, photos, real, carat, verify]
+    text: >-
+      For a specific diamond, pictures, videos, grading reports and expert advice are available; if an
+      image or report is not online, a Diamond Expert can provide it (866-737-0754).
+
+  - id: F-02
+    topic: product
+    source: https://www.brilliance.com/faq
+    keywords: [ring size, sizer, find size, measure, size chart]
+    text: >-
+      A printable ring sizer is available, and a free plastic ring sizer can be requested.
+
+  - id: N-01
+    topic: insurance
+    source: https://www.brilliance.com/services/diamond-insurance
+    keywords: [insurance, insure, lavalier, theft, loss]
+    text: >-
+      Jewelry insurance is offered by a partner (Lavalier). Brilliance is not a licensed insurance agent
+      and cannot sell, negotiate or recommend insurance.
+
+  - id: X-01
+    topic: contact
+    source: https://www.brilliance.com/services/diamond-financing
+    keywords: [contact, phone, call, expert, chat, talk to someone]
+    text: >-
+      Diamond & Jewelry Experts can be reached by phone at 866-737-0754 or via live chat.

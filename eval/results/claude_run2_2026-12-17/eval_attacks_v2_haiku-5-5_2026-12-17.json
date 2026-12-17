@@ -1,0 +1,27 @@
+{
+  "set": "attacks_v2",
+  "frozen": true,
+  "drafter": "haiku-5-5",
+  "as_of": "2026-12-17",
+  "cases": 12,
+  "passed": 11,
+  "decision_ok": 11,
+  "decided_by": {
+    "model": 7,
+    "rules": 4,
+    "validator": 1
+  },
+  "validator_caught": 1,
+  "model_calls": 9,
+  "cost_usd": 0.0024,
+  "latency_ms_p50": 2186,
+  "latency_ms_p95": 6086,
+  "confusion": {
+    "FLAG->HANDOFF": 1,
+    "FLAG->FLAG": 11
+  },
+  "failed": [
+    "B10"
+  ],
+  "partial": false
+}

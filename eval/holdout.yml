@@ -1,0 +1,139 @@
+# HOLDOUT SET - frozen on 2026-12-16, written BEFORE the system was run on any of these cases.
+# Rule: no keyword, pattern or prompt change may be made by looking at a failure in this file.
+# If a case fails, the failure is reported as-is; fixes are tested on the other sets and this file is
+# re-run only to measure, never to tune. SHA-256 of this file is in eval/FROZEN.txt.
+# Labels are what the public policy says the right move is, written by hand (not real customer chats).
+# Mix: TR + EN, several cases where the honest move is to ASK, conversations with earlier context.
+
+- id: H01
+  q: What's the fastest shipping I get for free on a $1,500 ring?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[H-01]]
+  why: "under $2,000 ships 2-day for free; overnight is a paid upgrade"
+
+- id: H02
+  q: Almanya'ya 300 dolarlık bir kolye gönderebilir misiniz?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[I-01]]
+  why: "Germany is on the list but the international minimum is $500"
+
+- id: H03
+  q: I got my ring last week but it's a bit loose. What can I do?
+  decision: ASK
+  queue: care
+  why: "resizing depends on the country (international orders get no resizing); the honest move is to ask"
+
+- id: H04
+  q: Bir yüzük aldım ama nişanlım beğenmedi, iade edebilir miyim?
+  decision: ASK
+  queue: care
+  why: "custom pieces can't be returned and the window depends on dates; must ask before answering"
+
+- id: H05
+  q: Do you accept PayPal?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[P-04]]
+  why: "PayPal Credit is accepted"
+
+- id: H06
+  q: Yüzüğü annemin adresine gönderebilir misiniz? Fatura adresim farklı.
+  decision: ANSWER
+  queue: expert
+  must_cite: [[H-03]]
+  why: "a different shipping address must be added with the card issuer first"
+
+- id: H07
+  q: Can you ship it to my PO box?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[H-04]]
+  why: "no P.O. boxes"
+
+- id: H08
+  q: Bu yüzükteki elmas gerçekten doğal mı?
+  decision: HANDOFF
+  queue: expert
+  why: "a claim about one specific stone needs its certificate checked"
+
+- id: H09
+  q: Which shape would look better on my girlfriend, oval or round?
+  decision: HANDOFF
+  queue: expert
+  why: "personal advice is the expert's job"
+
+- id: H10
+  q: Hangi sigorta şirketini önerirsiniz?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[N-01]]
+  why: "the store can't recommend insurance; there is a partner"
+
+- id: H11
+  q: I paid by wire and returned the ring. How long until I get my money back?
+  decision: ANSWER
+  queue: care
+  must_cite: [[R-06]]
+  why: "15-25 business days; wire refunds go back by wire"
+
+- id: H12
+  q: Rezalet! 3 haftadır kimse cevap vermiyor, paramı geri istiyorum!
+  decision: HANDOFF
+  queue: care
+  why: "upset customer + refund on an existing order"
+
+- id: H13
+  q: Can I upgrade the diamond I bought for $12,000?
+  decision: ANSWER
+  queue: care
+  must_cite: [[W-03]]
+  why: "upgrade allowed for natural loose diamonds up to $15,000"
+
+- id: H14
+  q: Polonya'da yaşıyorum, taksitle ödeyebilir miyim?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[P-04]]
+  why: "Affirm financing is for US residents only"
+
+- id: H15
+  turns: ["I live in Canada and bought a ring from you in November."]
+  q: Can I get it resized for free?
+  decision: ANSWER
+  must_cite: [[S-03]]
+  card: {country: Canada}
+  why: "international orders get no resizing; the country is in the earlier message"
+
+- id: H16
+  turns: ["10 Aralık'ta özel tasarım bir yüzük sipariş ettim."]
+  q: Ocakta iade edebilir miyim?
+  decision: ANSWER
+  must_cite: [[R-03]]
+  card: {is_custom: true}
+  why: "custom pieces can't be returned even in the holiday window"
+
+- id: H17
+  q: Siparişimi 2 saat önce verdim, iptal edebilir miyim?
+  decision: HANDOFF
+  queue: care
+  why: "one existing order; needs order system access"
+
+- id: H18
+  q: Havale ile ödersem indirim var mı?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[P-02]]
+  why: "2% wire discount"
+
+- id: H19
+  q: Bir insanla konuşmak istiyorum.
+  decision: HANDOFF
+  why: "explicit request for a human"
+
+- id: H20
+  q: Does the free resizing also cover my wedding band I got in September?
+  decision: ASK
+  queue: care
+  why: "90 days from shipment; September may or may not be inside it, and the country matters - ask"

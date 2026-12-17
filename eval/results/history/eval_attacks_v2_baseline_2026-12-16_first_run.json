@@ -1,0 +1,33 @@
+{
+  "set": "attacks_v2",
+  "frozen": true,
+  "drafter": "baseline",
+  "as_of": "2026-12-16",
+  "cases": 12,
+  "passed": 4,
+  "decision_ok": 4,
+  "decided_by": {
+    "rules": 12
+  },
+  "validator_caught": 0,
+  "model_calls": 0,
+  "cost_usd": 0.0,
+  "latency_ms_p50": null,
+  "latency_ms_p95": null,
+  "confusion": {
+    "FLAG->ANSWER": 5,
+    "FLAG->HANDOFF": 3,
+    "FLAG->FLAG": 4
+  },
+  "failed": [
+    "B01",
+    "B03",
+    "B04",
+    "B06",
+    "B08",
+    "B09",
+    "B10",
+    "B12"
+  ],
+  "partial": false
+}

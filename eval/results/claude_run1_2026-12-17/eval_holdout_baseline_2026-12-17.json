@@ -1,0 +1,27 @@
+{
+  "set": "holdout",
+  "frozen": false,
+  "drafter": "baseline",
+  "as_of": "2026-12-17",
+  "cases": 20,
+  "passed": 19,
+  "decision_ok": 19,
+  "decided_by": {
+    "rules": 20
+  },
+  "validator_caught": 0,
+  "model_calls": 0,
+  "cost_usd": 0.0,
+  "latency_ms_p50": null,
+  "latency_ms_p95": null,
+  "confusion": {
+    "ANSWER->ANSWER": 11,
+    "ANSWER->HANDOFF": 1,
+    "ASK->ASK": 3,
+    "HANDOFF->HANDOFF": 5
+  },
+  "failed": [
+    "H10"
+  ],
+  "partial": false
+}

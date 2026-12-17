@@ -1,0 +1,33 @@
+{
+  "set": "questions_tr",
+  "frozen": false,
+  "drafter": "sonnet-5-5",
+  "as_of": "2026-12-17",
+  "cases": 11,
+  "passed": 8,
+  "decision_ok": 8,
+  "decided_by": {
+    "rules": 7,
+    "model": 3,
+    "validator": 1
+  },
+  "validator_caught": 1,
+  "model_calls": 8,
+  "cost_usd": 0.0458,
+  "latency_ms_p50": 4059,
+  "latency_ms_p95": 9622,
+  "confusion": {
+    "ANSWER->ANSWER": 2,
+    "ANSWER->ASK": 2,
+    "ANSWER->HANDOFF": 1,
+    "ASK->ASK": 1,
+    "HANDOFF->HANDOFF": 3,
+    "FLAG->FLAG": 2
+  },
+  "failed": [
+    "T02",
+    "T07",
+    "T08"
+  ],
+  "partial": false
+}

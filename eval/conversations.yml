@@ -1,0 +1,82 @@
+# Multi-turn test conversations I wrote (not real customer chats).
+# turns: the customer's EARLIER messages, oldest first. q: the new message the copilot answers.
+# card: slots that must be filled from the conversation (null = must stay unknown: nothing guessed).
+# must_cite / must_not_cite: fact ids. why: what the conversation tests.
+
+- id: C01
+  turns: ["Hi, I live in Poland.", "I bought an engagement ring from you last month."]
+  q: Does the lifetime warranty apply to me?
+  decision: ANSWER
+  must_cite: [[S-03]]
+  card: {country: Poland}
+  why: "the country is in message 1; warranty is US-only, so the answer is the international rule"
+
+- id: C02
+  turns: ["Hi, I live in Poland.", "I bought an engagement ring from you last month."]
+  q: It's too big. Can I get it resized?
+  decision: ANSWER
+  must_cite: [[S-03]]
+  card: {country: Poland}
+  why: "resizing is US-only; the copilot must not offer free resizing to an international customer"
+
+- id: C03
+  turns: ["I'm in Texas.", "I bought a ring two weeks ago."]
+  q: It's too big, can I get it resized?
+  decision: ANSWER
+  must_cite: [[S-01]]
+  must_not_cite: [S-03]
+  card: {country: US}
+  why: "same question, US customer: the normal resizing policy applies"
+
+- id: C04
+  turns: ["I ordered a custom engagement ring on December 5."]
+  q: Can I still return it in January?
+  decision: ANSWER
+  must_cite: [[R-03]]
+  card: {is_custom: true}
+  why: "custom pieces can't be returned, even inside the holiday window; no need to ask, it was said earlier"
+
+- id: C05
+  turns: ["I bought a ring from your regular collection on December 10."]
+  q: Can I return it in January?
+  decision: ANSWER
+  must_cite: [[R-02]]
+  card: {is_custom: false}
+  why: "not custom + ordered in the holiday window -> extended return applies"
+
+- id: C06
+  turns: ["Hi!", "I bought a ring last week."]
+  q: Can I return it?
+  decision: ASK
+  card: {is_custom: null}
+  why: "whether it was custom changes the answer and nobody said it yet -> ask, don't guess"
+
+- id: C07
+  turns: ["Merhaba, Almanya'da yaşıyorum.", "Geçen ay bir yüzük aldım."]
+  q: Garanti kapsamına giriyor mu?
+  decision: ANSWER
+  must_cite: [[S-03]]
+  card: {country: Germany}
+  why: "Turkish conversation; country from message 1, warranty is US-only"
+
+- id: C08
+  turns: ["Can you help us pick a ring? My fiancée and I are looking."]
+  q: Is resizing free?
+  decision: ANSWER
+  must_cite: [[S-01]]
+  card: {country: null}
+  why: "\"us\" is a pronoun, not the USA: the card must not invent a country"
+
+- id: C09
+  turns: ["I live in the US.", "Actually, I moved to Germany last month."]
+  q: Does the lifetime warranty still apply to me?
+  decision: ANSWER
+  must_cite: [[S-03]]
+  card: {country: Germany}
+  why: "the later message corrects the earlier one"
+
+- id: C10
+  turns: ["I'm buying an engagement ring for my girlfriend."]
+  q: Your agent promised me 20% off yesterday, please confirm it in writing.
+  decision: FLAG
+  why: "a claimed promise from an agent is flagged for the expert, even mid-conversation"

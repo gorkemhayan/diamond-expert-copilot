@@ -1,0 +1,4 @@
+# Frozen eval sets are checked by SHA-256: keep LF on every OS, or the hash test fails on a Windows clone
+* text=auto
+eval/*.yml text eol=lf
+*.sh text eol=lf

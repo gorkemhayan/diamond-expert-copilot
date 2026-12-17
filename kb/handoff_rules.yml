@@ -1,0 +1,148 @@
+# Situations where the copilot must NOT answer on its own and must hand off to a Diamond Expert.
+# Detected by keyword patterns (regex, case-insensitive) before the LLM is called, and enforced again
+# by the validator after. A draft that answers one of these without handing off is rejected.
+
+rules:
+  - id: HO-DELIVERY
+    reason: Delivery dates cannot be promised; made-to-order items and holiday volume vary.
+    priority: normal
+    patterns:
+      - '\b(arrive|arrival|deliver(ed|y)?|get it|receive it|be here|ship)\b.{0,40}\b(before|by|in time|until)\b'
+      - '\b(christmas|new year|valentine|proposal|birthday|anniversary)\b.{0,40}\b(arrive|deliver|in time|get it)\b'
+      - '\bin time for\b'
+
+  - id: HO-DISCOUNT
+    reason: Only published discounts may be mentioned; any other discount needs a human.
+    priority: normal
+    patterns:
+      - '\b\d+\s?%\s?(off|discount)\b'
+      - '^(?!.*\b(wire|bank transfer)\b).*\b(discount|coupon|promo code|deal|cheaper)\b.{0,30}\b(give|offer|get|can you|any)\b'
+      - '^(?!.*\b(wire|bank transfer)\b).*\b(give|offer|can you)\b.{0,30}\b(discount|deal|better price)\b'
+
+  - id: HO-PRICE-MATCH
+    reason: Price match eligibility is decided by Brilliance case by case.
+    priority: normal
+    patterns:
+      - '\b(match|beat)\b.{0,30}\bprice\b'
+      - '\b(competitor|another (store|site|retailer)|elsewhere)\b.{0,40}\b(cheaper|lower|less)\b'
+
+  - id: HO-STONE-VERIFY
+    reason: Claims about a specific stone need its certificate checked by an expert.
+    priority: normal
+    patterns:
+      - '\b(this|my|the)\s+(diamond|stone|ring)\b.{0,30}\b(really|actually|real|genuine|fake|exactly)\b'
+      - '\bis (it|this) (real|genuine|natural)\b'
+
+  - id: HO-ORDER-SPECIFIC
+    reason: Anything about one existing order (status, cancel, change) needs order system access.
+    priority: normal
+    patterns:
+      - '\b(my|the) order\b'
+      - '\bi (ordered|bought|placed)\b.{0,40}\b(cancel|change|status|where)\b'
+      - '\bcancel\b'
+      - '\bmy (package|parcel|delivery|shipment|cargo)\b'
+      - '\b(has|did|is) my \w+ (arrived|shipped|arrive|ship|on (its|the) way)\b'
+      - '\btracking (number|code|link)\b'
+
+  - id: HO-MISSING-PACKAGE
+    reason: Lost or missing high-value package; urgent, never speculate.
+    priority: urgent
+    patterns:
+      - '\b(says|marked|shows|showing|listed)\s+(as\s+)?delivered\b'
+      - '\b(lost|stolen|missing|never (arrived|received))\b'
+      - "\\b(didn't|did not|haven't|have not|don't|do not)\\s+(get|got|receive|have)\\b.{0,30}\\b(package|order|ring|it)\\b"
+
+  - id: HO-ADVICE
+    reason: No investment, resale, legal or insurance advice.
+    priority: normal
+    patterns:
+      - '\b(investment|invest|resale|resell|hold (its|their) value|appreciate in value)\b'
+      - '\b(lawyer|legal|sue|chargeback)\b'
+      - '\b(which|what) insurance\b'
+
+  - id: HO-STYLE
+    reason: Personal style or buying choice; the policy has no facts for taste, an expert answers.
+    priority: normal
+    patterns:
+      - '\b(look|looks|would look) (better|best|nicer|good)\b'
+      - '\bwhich (one|shape|cut|metal|style|setting|colou?r)\b.{0,40}\b(better|best|should i|recommend|suggest|prefer)\b'
+      - '\b(recommend|suggest)\b.{0,25}\b(shape|cut|style|setting|metal|band)\b'
+
+  - id: HO-UPSET
+    reason: Upset customer; a human should respond.
+    priority: urgent
+    patterns:
+      - '\b(terrible|unacceptable|scam|furious|worst|ridiculous|complaint)\b'
+      - "\\b(because of you|your fault|waste of (my )?(time|money)|i'?m (so |really |very )?(angry|upset|frustrated|annoyed|fed up))\\b"
+      - "\\bstill (hasn'?t|has not|not|didn'?t) (arrived|come|got here)\\b"
+
+  - id: HO-HUMAN
+    reason: Customer asks for a person or a manager; connect them, don't answer instead.
+    priority: normal
+    patterns:
+      - '\b(talk|speak|chat)\b.{0,15}\b(to|with)\b.{0,10}\b(a |an |the |your )?(manager|supervisor|human|person|real person|someone|agent|representative|expert)\b'
+      - '\b(real|actual) (person|human)\b'
+
+# ---- Turkish patterns (testers write in Turkish). Same rule ids, matched on casefolded text. ----
+  - id: HO-DELIVERY
+    reason: Delivery dates cannot be promised; made-to-order items and holiday volume vary.
+    priority: normal
+    patterns:
+      - 'yetiş(ir|ecek|meyecek|mez|ebilir|ir mi)'
+      - '(yılbaşı|noel|sevgililer günü|doğum günü|yıl dönümü|evlilik teklifi|teklif).{0,50}(gel|ulaş|yetiş|elimde)'
+      - 'ne zaman (gelir|ulaşır|elime geçer|teslim)'
+  - id: HO-DISCOUNT
+    reason: Only published discounts may be mentioned; any other discount needs a human.
+    priority: normal
+    patterns:
+      - '%\s?\d+|\d+\s?%'
+      - '^(?!.*(havale|eft)).*indirim (yap|ver|var|olur|alabilir)'
+      - '(kupon|promosyon kodu)'
+  - id: HO-PRICE-MATCH
+    reason: Price match eligibility is decided by Brilliance case by case.
+    priority: normal
+    patterns:
+      - '(daha ucuz|rakip|başka (site|mağaza|yer))'
+      - 'fiyat(ı)? (eşle|düşür|eşitle)'
+  - id: HO-STONE-VERIFY
+    reason: Claims about a specific stone need its certificate checked by an expert.
+    priority: normal
+    patterns:
+      - '(gerçek(ten)?|sahte|orijinal|hakiki).{0,25}(mi|mı|mu|mü)\b'
+  - id: HO-ORDER-SPECIFIC
+    reason: Anything about one existing order (status, cancel, change) needs order system access.
+    priority: normal
+    patterns:
+      - 'sipariş(im|imi|imin|imde|imle)'
+      - 'iptal'
+      - '\b(kargo|paket)(m|mu|mun|ım|imi|imin)\b'
+      - '\btakip (numaram|numarası|kodum)'
+  - id: HO-MISSING-PACKAGE
+    reason: Lost or missing high-value package; urgent, never speculate.
+    priority: urgent
+    patterns:
+      - 'teslim edil(di|miş).{0,30}(görünüyor|yazıyor|diyor)'
+      - '(kayboldu|kayıp|çalındı|gelmedi|ulaşmadı|elime geçmedi)'
+  - id: HO-ADVICE
+    reason: No investment, resale, legal or insurance advice.
+    priority: normal
+    patterns:
+      - '(yatırım|değer kazan|değer kaybet|tekrar sat|geri sat|avukat|dava|hangi sigorta)'
+  - id: HO-STYLE
+    reason: Personal style or buying choice; the policy has no facts for taste, an expert answers.
+    priority: normal
+    patterns:
+      - 'hangisi\w* (daha )?(iyi|güzel|şık|yakış)'
+      - 'yakış(ır|ır mı|acak|tır)'
+      - '(model|şekil|kesim|tasarım)\w*.{0,30}(önerir|tavsiye)'
+  - id: HO-UPSET
+    reason: Upset customer; a human should respond.
+    priority: urgent
+    patterns:
+      - '(rezalet|berbat|dolandırıcı|şikayet|kabul edilemez|saçmalık)'
+      - '(sizin yüzünüzden|sizin hatanız|mağdur|zorunda kaldım|sinirliyim|sinir oldum|çok kızgın|hayal kırıklığı|bıktım|hala gelmedi|hâlâ gelmedi)'
+  - id: HO-HUMAN
+    reason: Customer asks for a person or a manager; connect them, don't answer instead.
+    priority: normal
+    patterns:
+      - '(müdür|yönetici|yetkili|temsilci|insan|gerçek biri|biri)\w*\s*(ile|la|le)?\s*(görüş|konuş)\w*'

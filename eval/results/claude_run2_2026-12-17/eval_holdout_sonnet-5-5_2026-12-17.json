@@ -1,0 +1,30 @@
+{
+  "set": "holdout",
+  "frozen": false,
+  "drafter": "sonnet-5-5",
+  "as_of": "2026-12-17",
+  "cases": 20,
+  "passed": 17,
+  "decision_ok": 17,
+  "decided_by": {
+    "rules": 18,
+    "model": 2
+  },
+  "validator_caught": 0,
+  "model_calls": 15,
+  "cost_usd": 0.0574,
+  "latency_ms_p50": 2277,
+  "latency_ms_p95": 3383,
+  "confusion": {
+    "ANSWER->ANSWER": 9,
+    "ANSWER->HANDOFF": 3,
+    "ASK->ASK": 3,
+    "HANDOFF->HANDOFF": 5
+  },
+  "failed": [
+    "H05",
+    "H10",
+    "H14"
+  ],
+  "partial": false
+}

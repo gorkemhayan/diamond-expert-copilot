@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.db
+# eval results: keep the published Claude runs, ignore the loose files each run writes
+eval/results/*
+!eval/results/claude_run*/
+!eval/results/history/
+kb/snapshots/
+RESULTS_raw*
+.pytest_cache/
+backups/
+logs/

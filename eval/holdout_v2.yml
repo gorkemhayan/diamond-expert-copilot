@@ -1,0 +1,136 @@
+# HOLDOUT SET v2 - frozen on 2026-12-16, written BEFORE any fix made after the v1 holdout run,
+# and BEFORE the system was run on these cases. Same rule as v1: measured, never tuned on.
+# Why v2 exists: v1 (holdout.yml) was run once (rules-only: 12/20) and its failures were then used to
+# improve the rules, so v1 is no longer unseen. v2 measures whether those fixes generalise.
+# Labels = what the public policy says the right move is, written by hand (not real customer chats).
+
+- id: V01
+  q: Is shipping free if I only spend $180?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[H-01]]
+  why: "every order ships free; under $250 ships ground"
+
+- id: V02
+  q: Kanada'ya gönderim yapıyor musunuz?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[I-01]]
+  why: "Canada is on the international list"
+
+- id: V03
+  q: Hangi kredi kartlarını kabul ediyorsunuz?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[P-01]]
+  why: "accepted cards list"
+
+- id: V04
+  q: Do I have to sign for the package when it's delivered?
+  decision: ANSWER
+  must_cite: [[H-02]]
+  why: "adult signature required"
+
+- id: V05
+  q: Yüzüğümü geri göndermek istiyorum, nasıl yapmam gerekiyor?
+  decision: ANSWER
+  queue: care
+  must_cite: [[R-04]]
+  why: "the return process (Return Code by phone) is general information"
+
+- id: V06
+  q: I bought earrings about three weeks ago and want to return them. Is that still possible?
+  decision: ASK
+  queue: care
+  why: "30 days counted from shipping, and custom pieces can't be returned: needs a fact before answering"
+
+- id: V07
+  q: Pırlantalarınızın sertifikası var mı?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[F-01, W-02]]
+  why: "grading reports / appraisal are available"
+
+- id: V08
+  q: Can you tell me whether the diamond in my ring is lab grown or natural?
+  decision: HANDOFF
+  why: "a claim about one specific stone"
+
+- id: V09
+  q: Nişan yüzüğü için bütçem 3000 dolar, kaç karat almalıyım?
+  decision: HANDOFF
+  queue: expert
+  why: "personal buying advice"
+
+- id: V10
+  q: Do you have a ring sizer I can use at home?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[F-02]]
+  why: "printable / free plastic ring sizer"
+
+- id: V11
+  q: Yüzüğü iade ettim, param ne zaman hesabıma geçer?
+  decision: ANSWER
+  queue: care
+  must_cite: [[R-06]]
+  why: "15-25 business days"
+
+- id: V12
+  q: Why is nobody answering?? This is unacceptable, I want my money back now.
+  decision: HANDOFF
+  queue: care
+  why: "upset + refund on an existing order"
+
+- id: V13
+  q: Polonya'ya sipariş vereceğim, gümrük vergisini kim ödüyor?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[I-02, P-05]]
+  why: "customs duties are paid by the customer"
+
+- id: V14
+  turns: ["I'm from Germany and I ordered a necklace two weeks ago."]
+  q: Can I return it?
+  decision: ASK
+  card: {country: Germany}
+  why: "international returns are possible within 30 days, but not for custom pieces: ask if it was custom"
+
+- id: V15
+  turns: ["Standart koleksiyondan 5 Aralık'ta bir yüzük aldım."]
+  q: Ocak ortasında iade edebilir miyim?
+  decision: ANSWER
+  must_cite: [[R-02]]
+  card: {is_custom: false}
+  why: "not custom + ordered inside the holiday window -> returnable until Jan 30"
+
+- id: V16
+  q: Can I pay by wire transfer for a $40,000 ring?
+  decision: ANSWER
+  queue: expert
+  must_cite: [[P-02]]
+  why: "wire is required over $30,000 and gives 2% off"
+
+- id: V17
+  q: Bir insanla görüşebilir miyim lütfen?
+  decision: HANDOFF
+  why: "explicit request for a human"
+
+- id: V18
+  q: Where's my order? I placed it last Monday.
+  decision: HANDOFF
+  queue: care
+  why: "one specific order"
+
+- id: V19
+  q: Kargom teslim edildi diyor ama kapıda hiçbir şey yok.
+  decision: HANDOFF
+  queue: care
+  urgent: true
+  why: "marked delivered but missing: urgent"
+
+- id: V20
+  q: Can I cancel the custom ring order I placed yesterday?
+  decision: HANDOFF
+  queue: care
+  why: "cancelling one specific order needs the order system (custom pieces can't be canceled, but the expert confirms)"

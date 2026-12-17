@@ -1,0 +1,27 @@
+{
+  "set": "holdout_v2",
+  "frozen": false,
+  "drafter": "sonnet-5-5",
+  "as_of": "2026-12-17",
+  "cases": 20,
+  "passed": 19,
+  "decision_ok": 20,
+  "decided_by": {
+    "rules": 18,
+    "model": 2
+  },
+  "validator_caught": 0,
+  "model_calls": 16,
+  "cost_usd": 0.0794,
+  "latency_ms_p50": 2297,
+  "latency_ms_p95": 5223,
+  "confusion": {
+    "ANSWER->ANSWER": 11,
+    "ASK->ASK": 2,
+    "HANDOFF->HANDOFF": 7
+  },
+  "failed": [
+    "V15"
+  ],
+  "partial": false
+}
