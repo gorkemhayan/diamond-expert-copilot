@@ -2,3 +2,5 @@
 * text=auto
 eval/*.yml text eol=lf
 *.sh text eol=lf
+# The HTML pages embed fonts, which makes GitHub count this Python project as HTML
+web/*.html linguist-detectable=false
