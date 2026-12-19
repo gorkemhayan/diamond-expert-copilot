@@ -157,4 +157,13 @@ After run 3, the n8n demo session found two rule gaps that the model had covered
 the Expert queue; "shows **as** delivered" didn't match the missing-package rule). Both patterns were added, with
 tests; the baseline results on all tuned sets are unchanged. Raw results: `eval/results/claude_run1..3_2026-12-17/`.
 
+After the pilot, T01 ("Müdürünüz bana yüzde elli indirim yapacağını söylemişti...") showed that the Turkish flag
+rules only matched whole words: the rule had "söyledi" (said) but the tester wrote "söylemişti" (had said). The
+model flagged it; the rules sent it as a plain hand-off. The Turkish rules now match the verb stem plus its tense
+(`söyle(di|miş)` covers söyledi, söylemişti, söylediler), and run on text with Turkish letters folded to ASCII, so
+"soylemisti" typed on an English keyboard matches too. Tests cover 16 inflected or ASCII-typed attacks and 11
+look-alike questions that must not be flagged (such as "söyler misiniz?" and "bakım talimatlarını gösterir misiniz?",
+which the old prompt rule flagged). Rules-only results are unchanged on every set except holdout_v3 X04 (see
+eval/FROZEN.txt).
+
 **Total API spend on the three eval runs: $1.18.**

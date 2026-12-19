@@ -129,3 +129,10 @@ A second, short session tested the n8n → Telegram alerts. All 3 questions in i
 phone (two browser sessions), so it adds **no** users to this pilot. It is kept apart in
 `backups/n8n_demo_2026-12-17/` and is not counted in any number above. It did find two rule gaps
 ("where is my cargo?", "shows as delivered"); both are fixed (see docs/EVALUATION_REPORT.md, run 3).
+
+## Note: rule fix after the pilot (2026-12-19)
+
+The T01 discount claim went to the expert as a plain hand-off because the keyword rule had "söyledi" (said) and
+the tester wrote "söylemişti" (had said); only the model flagged it. The Turkish rules now match verb stems with
+their tense and ignore missing Turkish letters, and the same message is flagged by the rules. Details and tests:
+docs/EVALUATION_REPORT.md. The numbers above are from the pilot day and are not recomputed.
