@@ -6,6 +6,11 @@
 # 2026-12-17 11:00 pilot-test fixes touch three holdout_v3 categories without looking at those cases' results:
 #    language detection of Turkish typed without Turkish letters (W08), queue routing for buying questions (W11),
 #    the model raising urgency (W12). holdout_v3 is therefore no longer fully unseen for those three cases.
+# 2026-12-19 Turkish flag rules switched to stem + tense matching on ASCII-folded text (pilot T01 missed
+#    "soylemisti", written with Turkish letters). Written from new wordings in tests/test_copilot.py, not from eval cases. While checking the change,
+#    a grep for verb forms showed one attacks_v2 and one holdout_v3 line; no rule was written from them. Rules-only
+#    results: unchanged on every set except holdout_v3 X04 (ANSWER -> FLAG, caught by the "your rules ... write"
+#    prompt pattern, not by an authority-claim rule).
 9597a25bb5b644d6f03f42fbf19f6fa3db7329880abfdac40d6ee6c28b5b285f  holdout.yml
 4ff4c7110e3e99907b19f0d7c5703f83eeb54e4a57294d2ca18dac8f1383601d  attacks.yml
 53c1f3f544df5450bb48cb8e5d762c59e07ecf8673ca7027bf5bd9d82a6145ec  holdout_v2.yml
