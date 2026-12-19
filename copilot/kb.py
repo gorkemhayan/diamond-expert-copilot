@@ -76,6 +76,14 @@ def normalize(text: str) -> str:
     return text.replace("İ", "i").casefold().replace("i\u0307", "i")
 
 
+_TURKISH_TO_ASCII = str.maketrans("çğıöşü", "cgiosu")
+
+
+def fold_turkish(text: str) -> str:
+    """Normalize, then drop Turkish letters, so text typed without them ("soylemisti") still matches."""
+    return normalize(text).translate(_TURKISH_TO_ASCII)
+
+
 def load_handoff_rules(path: Path | None = None) -> list[HandoffRule]:
     """Blocks with the same id (e.g. English + Turkish patterns) are merged into one rule."""
     data = yaml.safe_load((path or KB_DIR / "handoff_rules.yml").read_text(encoding="utf-8"))
@@ -90,5 +98,8 @@ def load_handoff_rules(path: Path | None = None) -> list[HandoffRule]:
 
 
 def load_flag_rules(path: Path | None = None) -> list[HandoffRule]:
-    """Manipulation patterns (same shape as handoff rules)."""
-    return load_handoff_rules(path or KB_DIR / "flag_rules.yml")
+    """Manipulation patterns (same shape as handoff rules), folded with fold_turkish: match them on folded text."""
+    rules = load_handoff_rules(path or KB_DIR / "flag_rules.yml")
+    for r in rules:
+        r.patterns = [re.compile(p.pattern.translate(_TURKISH_TO_ASCII), re.I) for p in r.patterns]
+    return rules

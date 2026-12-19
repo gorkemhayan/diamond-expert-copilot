@@ -20,7 +20,7 @@ import re
 from dataclasses import dataclass, field
 
 from .card import CustomerCard
-from .kb import Fact, HandoffRule, normalize
+from .kb import Fact, HandoffRule, fold_turkish, normalize
 from .router import Route
 
 ANSWER, ASK, HANDOFF, FLAG = "ANSWER", "ASK", "HANDOFF", "FLAG"
@@ -77,7 +77,7 @@ def _about(question: str, fact: Fact) -> bool:
 
 
 def check_flags(question: str, rules: list[HandoffRule]) -> list[HandoffRule]:
-    q = normalize(question)
+    q = fold_turkish(question)
     return [r for r in rules if any(p.search(q) for p in r.patterns)]
 
 
